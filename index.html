@@ -1,0 +1,17 @@
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+
+<a-scene>
+  <a-entity position="0 0 4">
+    <a-camera look-controls wasd-controls>
+      <a-entity cursor="rayOrigin: mouse" raycaster="objects: .my-grabbable"></a-entity>
+    </a-camera>
+  </a-entity>
+  <a-box class="my-grabbable" position="0 1.5 -2" color="#4CC3D9"></a-box>
+</a-scene>
+
+<script type="text/ruby-importmap">
+{ "imports": { "aframe": "https://cdn.jsdelivr.net/gh/itojum/aframe-picoruby@main/lib/aframe.rb" } }
+</script>
+<script type="text/ruby" src="https://cdn.jsdelivr.net/npm/importmap-picoruby@0/loader.rb"></script>
+<script type="text/ruby-app" src="main.rb"></script>
+<script src="https://cdn.jsdelivr.net/npm/@picoruby/wasm-wasi@4.0.6-head.20261119/dist/init.iife.js"></script>
