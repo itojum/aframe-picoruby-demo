@@ -1,4 +1,5 @@
 # aframe-picoruby-demo
+<img width="800" height="467" alt="screenshot" src="https://github.com/user-attachments/assets/e5ab2603-d267-4f85-8f99-b2de5d90f142" />
 
 
 ## License
