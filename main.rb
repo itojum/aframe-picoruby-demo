@@ -19,6 +19,11 @@ AFrame::Scene.ready
 
 # 6匹を、円の上で 60 度ずつずらして作る
 6.times do |i|
-  AFrame::Entity.create("a-entity", parent: "#whale-sharks", gltf_model: "#whale-shark",
-                        position: [0, 2 + i * 0.3, 0], swim: { offset: i * 60 })
+  AFrame::Entity.create(
+    "a-entity", 
+    parent: "#whale-sharks", 
+    gltf_model: "#whale-shark",
+    position: [0, 2 + i * 0.3, 0], 
+    swim: { offset: i * 60 }
+  )
 end
