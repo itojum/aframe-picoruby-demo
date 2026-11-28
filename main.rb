@@ -66,15 +66,19 @@ shark = AFrame::Entity.create(
   scale: 0.5
 )
 
+can_hold_text = "もてます！！！！！！！！"
+hold_text = "つかんでる！！！！"
+
+
 hint = AFrame::Entity.create(
   "a-entity",
   parent: shark,
-  label: { value: "もてます！", height: 1.25 },
+  label: { value: can_hold_text, height: 1.25 },
   position: [-0.7, 2.8, -1.3]
 )
 
-shark.on(:grab) { hint.set_attribute(:label, :value, "つかんだ！") }
-shark.on(:release) { hint.set_attribute(:label, :value, "もてます！") }
+shark.on(:grab) { hint.set_attribute(:label, :value, hold_text) }
+shark.on(:release) { hint.set_attribute(:label, :value, can_hold_text) }
 
 3.times do
   AFrame::Entity.create("a-entity", gltf_model: "#whale-shark", swim: true)
