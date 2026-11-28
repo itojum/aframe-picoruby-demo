@@ -2,7 +2,7 @@ require "aframe"
 
 # ジンベエザメが沖を横切る。渡りきったら姿を消して何秒か休み、また反対側から出てくる
 class Swim < AFrame::Component
-  register "swim"
+  register # "swim"
   schema speed: 1.2, width: 25
 
   SURFACE = -0.95
@@ -36,7 +36,7 @@ class Swim < AFrame::Component
     @resting = false
     @time = random(0, CYCLE_SECONDS)
     @direction = rand(2) == 0 ? 1 : -1
-    el.set_position(-@direction * data.width, SURFACE, -random(7, 15))
+    el.position = [-@direction * data.width, SURFACE, -random(7, 15)]
     el.visible = true
   end
 
@@ -55,10 +55,33 @@ class Swim < AFrame::Component
   end
 end
 
+# 掴んだとき・離したときに、札（label）の文字を変える。札はこのコンポーネントが子として作る
+class GrabHint < AFrame::Component
+  register # "grab-hint"
+  schema idle: "もてます！", grabbed: "つかんだ！"
+
+  on(:grab) { @hint.set_attribute(:label, value: data.grabbed) }
+  on(:release) { @hint.set_attribute(:label, value: data.idle) }
+
+  def init
+    @hint = AFrame::Entity.create(
+      "a-entity",
+      parent: el,
+      label: { value: data.idle, height: 1.25 },
+      position: [-0.7, 2.8, -1.3]
+    )
+  end
+
+  def remove
+    @hint.remove
+  end
+end
+
 AFrame::Scene.ready
 
-shark = AFrame::Entity.create(
+AFrame::Entity.create(
   "a-entity",
+  :grab_hint,
   class: "grabbable",
   grab_target: { grab_color: "none" },
   gltf_model: "#whale-shark",
@@ -66,20 +89,6 @@ shark = AFrame::Entity.create(
   scale: 0.5
 )
 
-can_hold_text = "もてます！！！！！！！！"
-hold_text = "つかんでる！！！！"
-
-
-hint = AFrame::Entity.create(
-  "a-entity",
-  parent: shark,
-  label: { value: can_hold_text, height: 1.25 },
-  position: [-0.7, 2.8, -1.3]
-)
-
-shark.on(:grab) { hint.set_attribute(:label, :value, hold_text) }
-shark.on(:release) { hint.set_attribute(:label, :value, can_hold_text) }
-
 3.times do
-  AFrame::Entity.create("a-entity", gltf_model: "#whale-shark", swim: true)
+  AFrame::Entity.create("a-entity", :swim, gltf_model: "#whale-shark")
 end
