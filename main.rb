@@ -80,12 +80,12 @@ shark = AFrame::Entity.create(
 hint = AFrame::Entity.create(
   "a-entity",
   parent: shark,
-  label: { value: "持てます！", height: 1.25 },
+  label: { value: "もてます！", height: 1.25 },
   position: [-0.7, 2.8, -1.3]
 )
 
 shark.addEventListener("grab") { |_event| hint.set_attribute(:label, :value, "つかんだ！") }
-shark.addEventListener("release") { |_event| hint.set_attribute(:label, :value, "持てます！") }
+shark.addEventListener("release") { |_event| hint.set_attribute(:label, :value, "もてます！") }
 
 3.times do
   AFrame::Entity.create(
