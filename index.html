@@ -1,17 +1,51 @@
-<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubyで空間を描く ― 沖縄の浜辺</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <style>
+    #credits { position: fixed; left: 8px; bottom: 8px; z-index: 10; font: 12px sans-serif; color: #fff; background: rgba(0, 0, 0, 0.5); padding: 4px 8px; border-radius: 4px; }
+    #credits a { color: #fff; }
+  </style>
+</head>
+<body>
+  <a-scene background="color: #8fd3f4" camera-lock>
+    <a-assets timeout="15000">
+      <a-asset-item id="shisa-male" src="models/shisa_male.glb"></a-asset-item>
+      <a-asset-item id="shisa-female" src="models/shisa_female.glb"></a-asset-item>
+      <a-asset-item id="whale-shark" src="models/whale_shark.glb"></a-asset-item>
+    </a-assets>
 
-<a-scene>
-  <a-entity position="0 0 4">
-    <a-camera look-controls wasd-controls>
-      <a-entity cursor="rayOrigin: mouse" raycaster="objects: .my-grabbable"></a-entity>
-    </a-camera>
-  </a-entity>
-  <a-box class="my-grabbable" position="0 1.5 -2" color="#4CC3D9"></a-box>
-</a-scene>
+    <a-entity position="0 0 4">
+      <a-camera look-controls wasd-controls>
+        <a-entity cursor="rayOrigin: mouse" raycaster="objects: .grabbable"></a-entity>
+      </a-camera>
+      <a-entity laser-controls="hand: left" raycaster="objects: .grabbable"></a-entity>
+      <a-entity laser-controls="hand: right" raycaster="objects: .grabbable"></a-entity>
+    </a-entity>
 
-<script type="text/ruby-importmap">
-{ "imports": { "aframe": "https://cdn.jsdelivr.net/gh/itojum/aframe-picoruby@main/lib/aframe.rb" } }
-</script>
-<script type="text/ruby" src="https://cdn.jsdelivr.net/npm/importmap-picoruby@0/loader.rb"></script>
-<script type="text/ruby-app" src="main.rb"></script>
-<script src="https://cdn.jsdelivr.net/npm/@picoruby/wasm-wasi@4.0.6-head.20261119/dist/init.iife.js"></script>
+    <a-light type="ambient" color="#fff" intensity="0.8"></a-light>
+    <a-light type="directional" position="-2 6 3" intensity="0.9"></a-light>
+
+    <a-plane rotation="-90 0 0" position="0 -0.02 -20" width="200" height="40" color="#2a9fd6"></a-plane>
+    <a-plane rotation="-90 0 0" position="0 0 6" width="200" height="20" color="#f3e5c0"></a-plane>
+
+    <a-box position="1.42 0.75 0.27" width="1.3" height="1.5" depth="1.3" color="#9a9a9a"></a-box>
+    <a-box position="-1.42 0.75 0.27" width="1.3" height="1.5" depth="1.3" color="#9a9a9a"></a-box>
+    <!-- モデルは元の大きさが約 3cm で中心が原点なので、60 倍して足元が台座の上面に乗るよう持ち上げる -->
+    <a-entity gltf-model="#shisa-male" position="1.5 2.49 0" rotation="0 -20 0" scale="60 60 60"></a-entity>
+    <a-entity gltf-model="#shisa-female" position="-1.5 2.33 0" rotation="0 20 0" scale="60 60 60"></a-entity>
+  </a-scene>
+
+  <div id="credits"><a href="https://github.com/itojum/aframe-picoruby-demo#license">3Dモデルのクレジット</a></div>
+
+  <script type="text/ruby-importmap">
+  { "imports": { "aframe": "https://cdn.jsdelivr.net/gh/itojum/aframe-picoruby@1d60167cab7759139f6c4d031d8ec9ae81a80d7e/lib/aframe.rb" } }
+  </script>
+  <script type="text/ruby" src="https://cdn.jsdelivr.net/npm/importmap-picoruby@0.1.0/loader.rb"></script>
+  <script type="text/ruby-app" src="main.rb"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@picoruby/wasm-wasi@4.0.6-head.20261119/dist/init.iife.js"></script>
+</body>
+</html>
